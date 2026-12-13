@@ -10,6 +10,7 @@ import Footer from './components/layout/Footer';
 import Splash from './pages/auth/Splash';
 import Onboarding from './pages/auth/Onboarding';
 import Login from './pages/auth/Login';
+import SignUp from './pages/auth/SignUp';
 
 // --- App Pages ---
 import Home from './pages/home';
@@ -17,16 +18,16 @@ import Watch from './pages/Watch';
 import DetailPage from './pages/DetailPage';
 import Movies from './pages/movies';
 import TVShows from './pages/tvshows';
+import HistoryPage from './pages/HistoryPage';
 
 const useAuth = () => {
   const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
   return { isLoggedIn };
 };
 
-
 const ProtectedRoute = ({ children }) => {
   const { isLoggedIn } = useAuth();
-  
+
   return isLoggedIn ? children : <Navigate to="/splash" replace />;
 };
 
@@ -37,14 +38,33 @@ const MainAppLayout = () => (
       <Navbar />
       <main style={{ flex: 1 }}>
         <Routes>
-          
           <Route path="/" element={<Home />} />
           <Route path="/movies" element={<Movies />} />
           <Route path="/tv-shows" element={<TVShows />} />
 
-          <Route path="/my-list" element={<div style={{ padding: '32px', color: 'var(--text)' }}><h2>My Saved List</h2><p style={{ color: 'var(--text-dim)' }}>Your bookmarked movies and shows will appear here.</p></div>} />
-          <Route path="/history" element={<div style={{ padding: '32px', color: 'var(--text)' }}><h2>Watch History</h2><p style={{ color: 'var(--text-dim)' }}>Recently watched content will appear here.</p></div>} />
-          <Route path="/settings" element={<div style={{ padding: '32px', color: 'var(--text)' }}><h2>Account & App Settings</h2><p style={{ color: 'var(--text-dim)' }}>Manage profile preferences, playback quality, and subtitles.</p></div>} />
+          <Route
+            path="/my-list"
+            element={
+              <div style={{ padding: '32px', color: 'var(--text)' }}>
+                <h2>My Saved List</h2>
+                <p style={{ color: 'var(--text-dim)' }}>
+                  Your bookmarked movies and shows will appear here.
+                </p>
+              </div>
+            }
+          />
+          <Route path="/history" element={<HistoryPage />} />
+          <Route
+            path="/settings"
+            element={
+              <div style={{ padding: '32px', color: 'var(--text)' }}>
+                <h2>Account & App Settings</h2>
+                <p style={{ color: 'var(--text-dim)' }}>
+                  Manage profile preferences, playback quality, and subtitles.
+                </p>
+              </div>
+            }
+          />
 
           <Route path="/detail/:id" element={<DetailPage />} />
           <Route path="/watch/:id" element={<Watch />} />
@@ -61,19 +81,18 @@ export default function App() {
   return (
     <Router>
       <Routes>
-       
         <Route path="/splash" element={<Splash />} />
         <Route path="/onboarding" element={<Onboarding />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<SignUp />} />
 
-        
-        <Route 
-          path="/*" 
+        <Route
+          path="/*"
           element={
             <ProtectedRoute>
               <MainAppLayout />
             </ProtectedRoute>
-          } 
+          }
         />
       </Routes>
     </Router>

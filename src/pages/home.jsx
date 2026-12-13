@@ -1,10 +1,10 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./home.css";
 import heroImg from "../assets/hero.png";
 
-// Direct playable video sources (HTML5 MP4 compatible)
-const movies = [
+
+const initialMovies = [
   {
     id: "m-1",
     title: "THE LAST PULL",
@@ -35,10 +35,52 @@ const movies = [
   },
 ];
 
+const TONES = ["pink", "purple", "orange", "cyan"];
+
 export default function Home() {
   const navigate = useNavigate();
+  
+  const [movies, setMovies] = useState(initialMovies);
 
   
+  useEffect(() => {
+    const fetchBackendVideos = async () => {
+      try {
+        const token = localStorage.getItem("token") || localStorage.getItem("accessToken");
+        const response = await fetch("http://localhost:8080/api/videos", {
+          headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+        });
+
+        if (!response.ok) {
+          console.error("Backend error:", response.status);
+          return;
+        }
+
+        const dbVideos = await response.json();
+
+        
+        const formattedDbVideos = dbVideos.map((vid, index) => ({
+          id: `db-${vid.id}`, 
+          title: vid.title.toUpperCase(),
+          tone: TONES[index % TONES.length],
+          image: vid.posterUrl || "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&auto=format&fit=crop",
+          video: vid.videoUrl, 
+        }));
+
+       
+        setMovies([...initialMovies, ...formattedDbVideos]);
+
+      } catch (error) {
+        console.error("Videos fetch කරද්දී error එකක් ආවා:", error);
+      }
+    };
+
+    fetchBackendVideos();
+  }, []);
+
   const handlePlayMovie = (movieId, videoSrc) => {
     navigate(`/watch/${movieId}`, { state: { videoSrc } });
   };
@@ -71,19 +113,18 @@ export default function Home() {
             </p>
 
             <div className="hero-actions">
-             
               <button 
                 className="watch-button"
                 onClick={() => handlePlayMovie("hero-neon", "https://www.w3schools.com/html/mov_bbb.mp4")}
               >
-                ▶ &nbsp; Watch Now
+                ▶   Watch Now
               </button>
 
               <button 
                 className="info-button"
                 onClick={() => navigate("/detail/hero-neon")}
               >
-                ⓘ &nbsp; More Info
+                ⓘ   More Info
               </button>
             </div>
 
