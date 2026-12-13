@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
-
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
 
 export default function Login() {
@@ -13,7 +12,6 @@ export default function Login() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-<<<<<<< HEAD
     setError('');
     setLoading(true);
 
@@ -47,10 +45,6 @@ export default function Login() {
     } finally {
       setLoading(false);
     }
-=======
-    localStorage.setItem('isLoggedIn', 'true');
-    navigate('/');
->>>>>>> 5ecccd952b9b6641be006978361f3635a887204b
   };
 
   return (
@@ -75,7 +69,6 @@ export default function Login() {
           Sign in to continue watching
         </p>
 
-<<<<<<< HEAD
         {error && (
           <div style={{
             marginBottom: '18px',
@@ -90,8 +83,6 @@ export default function Login() {
           </div>
         )}
 
-=======
->>>>>>> 5ecccd952b9b6641be006978361f3635a887204b
         <form onSubmit={handleLogin}>
           <div style={{ marginBottom: '20px' }}>
             <label style={{ display: 'block', fontSize: '13px', color: '#8888a8', marginBottom: '8px', fontWeight: '500' }}>
@@ -99,11 +90,8 @@ export default function Login() {
             </label>
             <input
               type="email"
-<<<<<<< HEAD
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-=======
->>>>>>> 5ecccd952b9b6641be006978361f3635a887204b
               placeholder="you@example.com"
               required
               style={{
@@ -120,21 +108,15 @@ export default function Login() {
             />
           </div>
 
-<<<<<<< HEAD
-=======
           {/* Password Input */}
->>>>>>> 5ecccd952b9b6641be006978361f3635a887204b
           <div style={{ marginBottom: '20px' }}>
             <label style={{ display: 'block', fontSize: '13px', color: '#8888a8', marginBottom: '8px', fontWeight: '500' }}>
               Password
             </label>
             <input
               type="password"
-<<<<<<< HEAD
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-=======
->>>>>>> 5ecccd952b9b6641be006978361f3635a887204b
               placeholder="Enter your password"
               required
               style={{
@@ -151,10 +133,7 @@ export default function Login() {
             />
           </div>
 
-<<<<<<< HEAD
-=======
           {/* Options Row */}
->>>>>>> 5ecccd952b9b6641be006978361f3635a887204b
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
             <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', color: '#8888a8', cursor: 'pointer' }}>
               <input type="checkbox" style={{ accentColor: '#ff2d55', width: '16px', height: '16px' }} />
@@ -165,15 +144,10 @@ export default function Login() {
             </a>
           </div>
 
-<<<<<<< HEAD
-          <button
-            type="submit"
-            disabled={loading}
-=======
           {/* Submit Button */}
           <button
             type="submit"
->>>>>>> 5ecccd952b9b6641be006978361f3635a887204b
+            disabled={loading}
             style={{
               width: '100%',
               padding: '16px',

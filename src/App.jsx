@@ -25,16 +25,8 @@ const useAuth = () => {
   return { isLoggedIn };
 };
 
-<<<<<<< HEAD
 const ProtectedRoute = ({ children }) => {
   const { isLoggedIn } = useAuth();
-
-=======
-
-const ProtectedRoute = ({ children }) => {
-  const { isLoggedIn } = useAuth();
-  
->>>>>>> 5ecccd952b9b6641be006978361f3635a887204b
   return isLoggedIn ? children : <Navigate to="/splash" replace />;
 };
 
@@ -45,7 +37,6 @@ const MainAppLayout = () => (
       <Navbar />
       <main style={{ flex: 1 }}>
         <Routes>
-          
           <Route path="/" element={<Home />} />
           <Route path="/movies" element={<Movies />} />
           <Route path="/tv-shows" element={<TVShows />} />
@@ -89,32 +80,18 @@ export default function App() {
   return (
     <Router>
       <Routes>
-<<<<<<< HEAD
-=======
-       
->>>>>>> 5ecccd952b9b6641be006978361f3635a887204b
         <Route path="/splash" element={<Splash />} />
         <Route path="/onboarding" element={<Onboarding />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
 
-<<<<<<< HEAD
         <Route
           path="/*"
-=======
-        
-        <Route 
-          path="/*" 
->>>>>>> 5ecccd952b9b6641be006978361f3635a887204b
           element={
             <ProtectedRoute>
               <MainAppLayout />
             </ProtectedRoute>
-<<<<<<< HEAD
           }
-=======
-          } 
->>>>>>> 5ecccd952b9b6641be006978361f3635a887204b
         />
       </Routes>
     </Router>
